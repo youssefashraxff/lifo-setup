@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFD93B">
+<title>LIFO marketing system setup</title>
+<meta name="description" content="A few things we need from you, and a few to confirm. About five minutes.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LIFO marketing system setup">
+<meta property="og:description" content="A few things we need from you, and a few to confirm. About five minutes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFD93B'/%3E%3Cpath d='M9 17l5 5 9-11' fill='none' stroke='%23111A2E' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens ---------- */
+:root {
+  color-scheme: light;
+
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+  --space-12: 48px; --space-16: 64px; --space-20: 80px; --space-24: 96px;
+
+  --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px; --radius-xl: 16px; --radius-full: 9999px;
+
+  /* paper and ink */
+  --bg: #F6F7F9;
+  --surface-1: #FFFFFF;
+  --surface-2: #E9ECF2;
+  --text: #111A2E;
+  --text-muted: #49546A;
+  --text-subtle: #5E687D;
+  --border: #D3D9E4;
+  --border-strong: #7C869B;
+
+  /* pen blue: ticks, progress, focus, in-page actions */
+  --primary: #1D43D1;
+  --primary-hover: #1838B0;
+  --primary-active: #142E91;
+  --on-primary: #FFFFFF;
+  --focus-ring: #1D43D1;
+
+  /* highlighter: the cover and the answers you pick */
+  --highlight: #FFD93B;
+
+  /* send: the WhatsApp action only */
+  --send: #0B6B50;
+  --send-hover: #095A43;
+  --send-active: #074A37;
+  --on-send: #FFFFFF;
+  --bubble: #D9FDD3;
+
+  --danger: #B3261E;
+  --danger-bg: #FDECEA;
+
+  --shadow-rgb: 17 26 46;
+  --shadow-1: 0 1px 2px rgb(var(--shadow-rgb) / 0.06);
+  --shadow-2: 0 4px 12px rgb(var(--shadow-rgb) / 0.08), 0 1px 3px rgb(var(--shadow-rgb) / 0.06);
+
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.375rem;
+  --fs-xl: 1.75rem;
+  --fs-display: clamp(2.25rem, 1.55rem + 3.4vw, 3.75rem);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-instant: 100ms;
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+
+  --control-h: 48px;
+  --hit: 44px;
+  --mark: 32px;
+  --dot: 20px;
+  --icon: 20px;
+  --wrap: 1120px;
+  --col: 640px;
+  --side: 380px;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: calc(var(--space-24) + env(safe-area-inset-bottom, 0px));
+}
+h1, h2, h3, p, ul, fieldset, legend { margin: 0; padding: 0; }
+fieldset { border: 0; min-width: 0; }
+ul { list-style: none; }
+button, input, textarea { font: inherit; color: inherit; }
+svg { display: block; }
+.icon { width: var(--icon); height: var(--icon); flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--space-4); }
+
+.skip { position: absolute; left: var(--space-4); top: var(--space-4); z-index: 20; padding: var(--space-3) var(--space-4); background: var(--text); color: var(--surface-1); border-radius: var(--radius-md); font-weight: 600; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+
+/* ---------- Cover ---------- */
+.hero { background: var(--highlight); padding: var(--space-6) 0 var(--space-20); }
+.hero__meta { display: flex; justify-content: space-between; gap: var(--space-4); font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.01em; }
+.hero h1 {
+  margin-top: var(--space-12);
+  max-width: 17ch;
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.hero__lead { margin-top: var(--space-5); max-width: 54ch; font-size: var(--fs-md); line-height: 1.5; text-wrap: pretty; }
+
+/* ---------- Layout ---------- */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-12); }
+main { margin-top: calc(var(--space-10) * -1); min-width: 0; }
+
+.namecard { background: var(--surface-1); border-radius: var(--radius-lg); box-shadow: var(--shadow-2); padding: var(--space-5); }
+.namecard .hint { margin-top: var(--space-2); }
+
+.group { margin-top: var(--space-12); }
+.group__title { font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+.group__sub { margin-top: var(--space-1); color: var(--text-muted); }
+
+/* ---------- A point ---------- */
+.point { padding: var(--space-8) 0; border-bottom: 1px solid var(--border); }
+.group .point:last-child { border-bottom: 0; padding-bottom: 0; }
+.point__head { display: flex; align-items: flex-start; gap: var(--space-3); }
+.point__mark {
+  position: relative; flex: none; width: var(--mark); height: var(--mark);
+  display: grid; place-items: center;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-full);
+  background: var(--surface-1);
+  color: var(--text-muted); font-size: var(--fs-sm); font-weight: 600; font-variant-numeric: tabular-nums;
+  transition: background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
+}
+.point__num { transition: opacity var(--dur-fast) var(--ease-out); }
+.point__tick { position: absolute; width: var(--dot); height: var(--dot); fill: none; stroke: var(--on-primary); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 15; stroke-dashoffset: 15; transition: stroke-dashoffset var(--dur-base) var(--ease-out); }
+.point.is-done .point__mark { background: var(--primary); border-color: var(--primary); }
+.point.is-done .point__num { opacity: 0; }
+.point.is-done .point__tick { stroke-dashoffset: 0; }
+.point__title { padding-top: var(--space-1); font-size: var(--fs-lg); font-weight: 600; line-height: 1.25; letter-spacing: -0.005em; text-wrap: balance; }
+.point__body { margin-top: var(--space-3); display: grid; gap: var(--space-5); }
+.point__body > p, .facts { color: var(--text-muted); max-width: 60ch; text-wrap: pretty; }
+.facts { display: grid; gap: var(--space-2); }
+.facts li { position: relative; padding-left: var(--space-5); }
+.facts li::before { content: ""; position: absolute; left: var(--space-1); top: 0.62em; width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--text); }
+.facts strong { color: var(--text); font-weight: 600; }
+.eg { color: var(--text); font-weight: 600; white-space: nowrap; }
+
+/* ---------- Fields ---------- */
+.field { display: grid; gap: var(--space-2); min-width: 0; }
+.field > label, .ask { font-size: var(--fs-base); font-weight: 600; line-height: 1.35; color: var(--text); }
+.opt { font-weight: 400; color: var(--text-subtle); }
+.hint { font-size: var(--fs-sm); color: var(--text-subtle); }
+input[type="text"], input[type="email"], textarea {
+  width: 100%; min-height: var(--control-h);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+  background: var(--surface-1);
+  font-size: var(--fs-base); line-height: 1.4;
+  transition: border-color var(--dur-instant) var(--ease-out), box-shadow var(--dur-instant) var(--ease-out);
+}
+textarea { resize: vertical; }
+input::placeholder, textarea::placeholder { color: var(--text-subtle); opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  input[type="text"]:hover, input[type="email"]:hover, textarea:hover { border-color: var(--text); }
+}
+input[aria-invalid="true"] { border-color: var(--danger); box-shadow: inset 0 0 0 1px var(--danger); }
+.field__error { display: flex; gap: var(--space-2); align-items: flex-start; font-size: var(--fs-sm); font-weight: 500; color: var(--danger); }
+.field__error::before { content: "!"; flex: none; width: var(--dot); height: var(--dot); display: grid; place-items: center; border-radius: var(--radius-full); background: var(--danger-bg); font-weight: 700; line-height: 1; }
+.pair { display: grid; gap: var(--space-4); }
+
+/* ---------- Choices ---------- */
+.choice { display: grid; gap: var(--space-3); }
+.choices { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.chip { position: relative; display: inline-flex; max-width: 100%; }
+.chip input { position: absolute; left: 0; top: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chip__face {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: var(--hit); padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-full);
+  background: var(--surface-1);
+  font-weight: 500; line-height: 1.3;
+  transition: background-color var(--dur-instant) var(--ease-out), border-color var(--dur-instant) var(--ease-out), box-shadow var(--dur-instant) var(--ease-out), transform var(--dur-instant) var(--ease-out);
+}
+.chip__dot { flex: none; width: var(--dot); height: var(--dot); display: grid; place-items: center; border: 2px solid var(--border-strong); border-radius: var(--radius-full); background: var(--surface-1); transition: background-color var(--dur-instant) var(--ease-out), border-color var(--dur-instant) var(--ease-out); }
+.chip input[type="checkbox"] + .chip__face .chip__dot { border-radius: var(--radius-sm); }
+.chip__dot svg { width: var(--space-3); height: var(--space-3); fill: none; stroke: var(--surface-1); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity var(--dur-instant) var(--ease-out); }
+.chip input:checked + .chip__face { background: var(--highlight); border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+.chip input:checked + .chip__face .chip__dot { background: var(--text); border-color: var(--text); }
+.chip input:checked + .chip__face .chip__dot svg { opacity: 1; }
+.chip input:focus-visible + .chip__face { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.chip input:active + .chip__face { transform: scale(0.98); }
+@media (hover: hover) and (pointer: fine) {
+  .chip input:not(:checked):hover + .chip__face { background: var(--surface-2); border-color: var(--text); }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--control-h); padding: var(--space-2) var(--space-5);
+  border: 1px solid transparent; border-radius: var(--radius-md);
+  font-weight: 600; line-height: 1.2; letter-spacing: 0.01em; text-decoration: none; text-align: center; cursor: pointer;
+  transition: background-color var(--dur-instant) var(--ease-out), border-color var(--dur-instant) var(--ease-out), transform var(--dur-instant) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active { transform: scale(0.98); }
+.btn--send { background: var(--send); color: var(--on-send); }
+.btn--primary { background: var(--primary); color: var(--on-primary); }
+.btn--ghost { background: var(--surface-1); border-color: var(--border-strong); color: var(--text); }
+.btn--quiet { justify-self: start; background: transparent; color: var(--primary); padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2); margin-left: calc(var(--space-2) * -1); }
+.btn--sm { min-height: var(--hit); padding: var(--space-2) var(--space-4); }
+.btn--send:active { background: var(--send-active); }
+.btn--primary:active { background: var(--primary-active); }
+@media (hover: hover) and (pointer: fine) {
+  .btn--send:hover { background: var(--send-hover); }
+  .btn--primary:hover { background: var(--primary-hover); }
+  .btn--ghost:hover { background: var(--surface-2); border-color: var(--text); }
+  .btn--quiet:hover { background: var(--surface-2); }
+}
+.iconbtn { flex: none; width: var(--hit); height: var(--hit); display: grid; place-items: center; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text-muted); cursor: pointer; transition: background-color var(--dur-instant) var(--ease-out), color var(--dur-instant) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .iconbtn:hover { background: var(--danger-bg); color: var(--danger); } }
+
+/* ---------- Invite email ---------- */
+.copybox { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); background: var(--surface-1); }
+.copybox__value { min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+
+/* ---------- People ---------- */
+.people { display: grid; gap: var(--space-4); }
+.person { display: grid; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface-1); }
+.person__head { display: flex; align-items: center; justify-content: space-between; min-height: var(--hit); margin: calc(var(--space-2) * -1) calc(var(--space-2) * -1) calc(var(--space-2) * -1) 0; }
+.person__label { font-size: var(--fs-sm); font-weight: 600; color: var(--text-muted); }
+
+/* ---------- Send panel ---------- */
+.reply { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: var(--space-5); display: grid; gap: var(--space-5); min-width: 0; scroll-margin-top: var(--space-4); }
+.reply__title { font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+.reply__title:focus { outline: none; }
+.reply__title:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.reply__intro { display: grid; gap: var(--space-2); }
+.reply__intro p { color: var(--text-muted); }
+.progress { display: grid; gap: var(--space-2); }
+.progress__text { font-size: var(--fs-sm); font-weight: 600; font-variant-numeric: tabular-nums; }
+.meter { height: var(--space-2); border-radius: var(--radius-full); background: var(--surface-2); overflow: hidden; }
+.meter span { display: block; height: 100%; border-radius: var(--radius-full); background: var(--primary); transform-origin: left center; transform: scaleX(0); transition: transform var(--dur-base) var(--ease-out); }
+.actions { display: grid; gap: var(--space-3); }
+.status { font-size: var(--fs-sm); font-weight: 500; color: var(--text); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--surface-2); }
+.status:empty { display: none; }
+.status.is-error { background: var(--danger-bg); color: var(--danger); }
+.chat { display: grid; gap: var(--space-2); }
+.chat__label { font-size: var(--fs-sm); font-weight: 600; color: var(--text-muted); }
+.chat__window { padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface-2); }
+.bubble { position: relative; padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg) var(--radius-sm) var(--radius-lg) var(--radius-lg); background: var(--bubble); box-shadow: var(--shadow-1); font-size: var(--fs-sm); line-height: 1.5; overflow-wrap: anywhere; }
+.bubble p { min-height: 0.75em; }
+.bubble strong { font-weight: 600; }
+.bubble em { color: var(--text-muted); }
+.bubble.is-empty { background: var(--surface-1); color: var(--text-muted); }
+.reply__note { font-size: var(--fs-sm); color: var(--text-muted); }
+
+/* ---------- Footer ---------- */
+.foot { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--border); font-size: var(--fs-sm); color: var(--text-subtle); }
+
+/* ---------- Dock (phones and tablets) ---------- */
+.dock {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  display: flex; align-items: center; gap: var(--space-4);
+  padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  background: var(--surface-1); border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 12px rgb(var(--shadow-rgb) / 0.08);
+  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out), visibility 0s linear 0s;
+}
+.dock.is-hidden { transform: translateY(100%); opacity: 0; visibility: hidden; transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out), visibility 0s linear var(--dur-fast); }
+.dock__info { flex: 1; min-width: 0; display: grid; gap: var(--space-2); }
+.dock__count { font-size: var(--fs-sm); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dock .btn { flex: none; }
+
+/* ---------- Wider screens ---------- */
+@media (min-width: 600px) {
+  .wrap { padding: 0 var(--space-8); }
+  .hero { padding-top: var(--space-8); }
+  .namecard { padding: var(--space-6); }
+  .pair { grid-template-columns: 1fr 1fr; }
+  .reply { padding: var(--space-6); }
+  .actions { grid-template-columns: 1fr 1fr; }
+  .layout { max-width: calc(var(--col) + var(--space-16)); }
+}
+@media (min-width: 1024px) {
+  body { padding-bottom: var(--space-20); }
+  .hero { padding-bottom: var(--space-24); }
+  .hero h1 { margin-top: var(--space-16); }
+  .layout { max-width: var(--wrap); grid-template-columns: minmax(0, var(--col)) minmax(0, var(--side)); justify-content: space-between; align-items: start; }
+  .reply { position: sticky; top: var(--space-6); margin-top: var(--space-10); max-height: calc(100vh - var(--space-12)); overflow-y: auto; overscroll-behavior: contain; }
+  .actions { grid-template-columns: 1fr; }
+  .dock { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .btn:active, .chip input:active + .chip__face { transform: none; }
+}
+@media (prefers-contrast: more) {
+  :root { --border: #7C869B; --border-strong: #111A2E; --text-muted: #111A2E; --text-subtle: #111A2E; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the questions</a>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="hero__meta"><span>LIFO marketing system</span><span>From Youssef</span></p>
+    <h1>Let’s get your LIFO marketing system set up</h1>
+    <p class="hero__lead">Here’s what we need from you, plus a few things to confirm. It takes about five minutes. Answer what you know and skip the rest. At the end, one tap sends your answers to our WhatsApp group.</p>
+  </div>
+</header>
+
+<div class="wrap layout">
+<main id="main">
+<form id="form" novalidate autocomplete="off">
+
+  <div class="namecard">
+    <div class="field">
+      <label for="who">Your name</label>
+      <input id="who" name="who" type="text" autocomplete="given-name" autocapitalize="words" spellcheck="false" aria-describedby="who-hint who-err">
+      <p class="field__error" id="who-err" role="alert" hidden></p>
+    </div>
+    <p class="hint" id="who-hint">So we know who answered what.</p>
+  </div>
+
+  <!-- ===== How we'll set it up ===== -->
+  <section class="group" aria-labelledby="g1">
+    <h2 class="group__title" id="g1">How we’ll set it up</h2>
+
+    <section class="point" data-point="plan" aria-labelledby="t-plan">
+      <div class="point__head">
+        <span class="point__mark" aria-hidden="true"><span class="point__num">1</span><svg class="point__tick" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+        <h3 class="point__title" id="t-plan">We’ll create the accounts for you<span class="sr-only point__state"></span></h3>
+      </div>
+      <div class="point__body">
+        <p>The system runs on three accounts: the server, the AI, and the image and video tool. We’ll set up all three ourselves, so you don’t have to.</p>
+        <ul class="facts">
+          <li><strong>Server and AI accounts:</strong> in BCon’s name. You have full owner access from day one.</li>
+          <li><strong>Image and video tool:</strong> it only allows one user, so it stays under our name. You still see and approve every post in the dashboard.</li>
+        </ul>
+        <fieldset class="choice">
+          <legend class="ask">Is this OK with you?</legend>
+          <div class="choices">
+            <label class="chip"><input type="radio" name="plan" value="Yes, go ahead"><span class="chip__face"><span class="chip__dot" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.5l2.2 2.2 4.8-5.2"/></svg></span>Yes, go ahead</span></label>
+            <label class="chip"><input type="radio" name="plan" value="I have a question"><span class="chip__face"><span class="chip__dot" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.5l2.2 2.2 4.8-5.2"/></svg></span>I have a question</span></label>
+          </div>
+        </fieldset>
+        <div class="field" data-note-for="plan" data-note-when="I have a question" hidden>
+          <label for="plan_note">What would you like to ask?</label>
+          <textarea id="plan_note" name="plan_note" rows="2"></textarea>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ===== What we need from you ===== -->
+  <section class="group" aria-labelledby="g2">
+    <h2 class="group__title" id="g2">What we need from you</h2>
+    <p class="group__sub">Six things. Fill in what you have today.</p>
+
+    <section class="point" data-point="mail" aria-labelledby="t-mail">
+      <div class="point__head">
+        <span class="point__mark" aria-hidden="true"><span class="point__num">2</span><svg class="point__tick" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+        <h3 class="point__title" id="t-mail">A new email address, just for the system<span class="sr-only point__state"></span></h3>
+      </div>
+      <div class="point__body">
+        <p>A new address on the BCon or LIFO domain, for example <span class="eg">ai@yourdomain</span>. We use it to register the accounts, so we need access to it too.</p>
+        <fieldset class="choice">
+          <legend class="ask">Which domain do you prefer?</legend>
+          <div class="choices">
+            <label class="chip"><input type="radio" name="mail_domain" value="BCon domain"><span class="chip__face"><span class="chip__dot" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.5l2.2 2.2 4.8-5.2"/></svg></span>BCon domain</span></label>
+            <label class="chip"><input type="radio" name="mail_domain" value="LIFO domain"><span class="chip__face"><span class="chip__dot" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.5l2.2 2.2 4.8-5.2"/></svg></span>LIFO domain</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="mail_addr">The new address, once it’s created <span class="opt">(optional)</span></label>
+          <input id="mail_addr" name="mail_addr" type="email" inputmode="email" data-email autocapitalize="none" spellcheck="false" autocomplete="off" placeholder="ai@yourdomain.com" aria-describedby="mail_addr-err">
+          <p class="field__error" id="mail_addr-err" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="point" data-point="sub" aria-labelledby="t-sub">
+      <div class="point__head">
+        <span class="point__mark" aria-hidden="true"><span class="point__num">3</span><svg class="point__tick" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+        <h3 class="point__title" id="t-sub">A subdomain for the dashboard<span class="sr-only point__state"></span></h3>
+      </div>
+      <div class="point__body">
+        <p>A subdomain of the LIFO domain, for example <span class="eg">app.yourdomain</span>. That’s the address where you’ll open the dashboard. Your IT adds one DNS record to switch it on, and we’ll send you the exact record.</p>
+        <div class="field">
+          <label for="sub_name">Which subdomain would you like?</label>
+          <input id="sub_name" name="sub_name" type="text" inputmode="url" autocapitalize="none" spellcheck="false" autocomplete="off" placeholder="app.yourdomain.com">
+        </div>
+        <fieldset class="choice">
+          <legend class="ask">Can your IT add the DNS record?</legend>
+          <div class="choices">
+            <label class="chip"><input type="radio" name="sub_ok" value="IT can add the DNS record, send it over"><span class="chip__face"><span class="chip__dot" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.5l2.2 2.2 4.8-5.2"/></svg></span>Yes, send us the record</span></label>
+            <label class="chip"><input type="radio" name="sub_ok" value="We need to check with IT first"><span class="chip__face"><span class="chip__dot" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.5l2.2 2.2 4.8-5.2"/></svg></span>We need to check first</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="point" data-point="owner" aria-labelledby="t-owner">
+      <div class="point__head">
+        <span class="point__mark" aria-hidden="true"><span class="point__num">4</span><svg class="point__tick" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+        <h3 class="point__title" id="t-owner">The main owner on your side<span class="sr-only point__state"></span></h3>
+      </div>
+      <div class="point__body">
+        <p>The person at BCon who gets owner access to the accounts.</p>
+        <div class="pair">
+          <div class="field">
+            <label for="owner_name">Name</label>
+            <input id="owner_name" name="owner_name" type="text" autocapitalize="words" spellcheck="false" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="owner_email">Email</label>
+            <input id="owner_email" name="owner_email" type="email" inputmode="email" data-email autocapitalize="none" spellcheck="false" autocomplete="off" aria-describedby="owner_email-err">
+            <p class="field__error" id="owner_email-err" hidden></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="point" data-point="inv" aria-labelledby="t-inv">
+      <div class="point__head">
+        <span class="point__mark" aria-hidden="true"><span class="point__num">5</span><svg class="point__tick" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+        <h3 class="point__title" id="t-inv">Invites to your pages and accounts<span class="sr-only point__state"></span></h3>
+      </div>
+      <div class="point__body">
+        <p>Invites only. We never need your passwords. Please invite this email to each one:</p>
+        <div class="copybox">
+          <span class="copybox__value" id="invite-mail">youssef.ashraf.1104@gmail.com</span>
+          <button type="button" class="btn btn--ghost btn--sm" id="copy-mail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span id="copy-mail-label" aria-live="polite">Copy email</span></button>
+        </div>
+        <fieldset class="choice">
+          <legend class="ask">Tick each one once the invite is sent</legend>
+          <div class="choices">
+            <label class="chip"><input type="checkbox" name="inv" value="Facebook page"><span class="chip__face"><span class="chip__dot" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.5l2.2 2.2 4.8-5.2"/></svg></span>Facebook page</span></label>
+            <label class="chip"><input type="checkbox" name="inv" value="Instagram"><span class="chip__face"><span class="chip__dot" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.5l2.2 2.2 4.8-5.2"/></svg></span>Instagram</span></label>
+            <label class="chip"><input type="checkbox" name="inv" value="Ad account"><span class="chip__face"><span class="chip__dot" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.5l2.2 2.2 4.8-5.2"/></svg></span>Ad account</span></label>
+            <label class="chip"><input type="checkbox" name="inv" value="Google Ads"><span class="chip__face"><span class="chip__dot" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.5l2.2 2.2 4.8-5.2"/></svg></span>Google Ads</span></label>
+            <label class="chip"><input type="checkbox" name="inv" value="HubSpot"><span class="chip__face"><span class="chip__dot" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.5l2.2 2.2 4.8-5.2"/></svg></span>HubSpot</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="inv_note">Anything in the way? <span class="opt">(optional)</span></label>
+          <input id="inv_note" name="inv_note" type="text" autocomplete="off">
+        </div>
+      </div>
+    </section>
+
+    <section class="point" data-point="users" aria-labelledby="t-users">
+      <div class="point__head">
+        <span class="point__mark" aria-hidden="true"><span class="point__num">6</span><svg class="point__tick" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+        <h3 class="point__title" id="t-users">Everyone who’ll use the dashboard<span class="sr-only point__state"></span></h3>
+      </div>
+      <div class="point__body">
+        <p>Give us each person’s name and email, so everyone gets their own login.</p>
+        <div class="people" id="people"></div>
+        <button type="button" class="btn btn--quiet" id="add-person"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add another person</button>
+      </div>
+    </section>
+
+    <section class="point" data-point="plat" aria-labelledby="t-plat">
+      <div class="point__head">
+        <span class="point__mark" aria-hidden="true"><span class="point__num">7</span><svg class="point__tick" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+        <h3 class="point__title" id="t-plat">Where to post at launch<span class="sr-only point__state"></span></h3>
+      </div>
+      <div class="point__body">
+        <fieldset class="choice">
+          <legend class="ask">Which platforms should we start with?</legend>
+          <div class="choices">
+            <label class="chip"><input type="checkbox" name="plat" value="Facebook"><span class="chip__face"><span class="chip__dot" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.5l2.2 2.2 4.8-5.2"/></svg></span>Facebook</span></label>
+            <label class="chip"><input type="checkbox" name="plat" value="Instagram"><span class="chip__face"><span class="chip__dot" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.5l2.2 2.2 4.8-5.2"/></svg></span>Instagram</span></label>
+            <label class="chip"><input type="checkbox" name="plat" value="LinkedIn"><span class="chip__face"><span class="chip__dot" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.5l2.2 2.2 4.8-5.2"/></svg></span>LinkedIn</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="plat_other">Any other platforms? <span class="opt">(optional)</span></label>
+          <input id="plat_other" name="plat_other" type="text" autocomplete="off">
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ===== To confirm ===== -->
+  <section class="group" aria-labelledby="g3">
+    <h2 class="group__title" id="g3">A few things to confirm</h2>
+    <p class="group__sub">This is how we plan to build it. Tell us if anything is off.</p>
+
+    <section class="point" data-point="login" aria-labelledby="t-login">
+      <div class="point__head">
+        <span class="point__mark" aria-hidden="true"><span class="point__num">8</span><svg class="point__tick" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+        <h3 class="point__title" id="t-login">How you’ll log in<span class="sr-only point__state"></span></h3>
+      </div>
+      <div class="point__body">
+        <p>You log in with your email and password. Then we send a one-time code to your email, and you type it in.</p>
+        <fieldset class="choice">
+          <legend class="ask">Does this work for you?</legend>
+          <div class="choices">
+            <label class="chip"><input type="radio" name="login" value="Yes, that works"><span class="chip__face"><span class="chip__dot" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.5l2.2 2.2 4.8-5.2"/></svg></span>Yes, that works</span></label>
+            <label class="chip"><input type="radio" name="login" value="We’d prefer something else"><span class="chip__face"><span class="chip__dot" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.5l2.2 2.2 4.8-5.2"/></svg></span>We’d prefer something else</span></label>
+          </div>
+        </fieldset>
+        <div class="field" data-note-for="login" data-note-when="We’d prefer something else" hidden>
+          <label for="login_note">What would you prefer?</label>
+          <textarea id="login_note" name="login_note" rows="2"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="point" data-point="appr" aria-labelledby="t-appr">
+      <div class="point__head">
+        <span class="point__mark" aria-hidden="true"><span class="point__num">9</span><svg class="point__tick" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+        <h3 class="point__title" id="t-appr">Who approves a post<span class="sr-only point__state"></span></h3>
+      </div>
+      <div class="point__body">
+        <ul class="facts">
+          <li>Nayera approves the design.</li>
+          <li>Hany gives the final OK before a post goes out.</li>
+          <li>Nayera can edit the image or video, but not the caption or the posting time.</li>
+        </ul>
+        <fieldset class="choice">
+          <legend class="ask">Is this right?</legend>
+          <div class="choices">
+            <label class="chip"><input type="radio" name="appr" value="Yes, that’s right"><span class="chip__face"><span class="chip__dot" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.5l2.2 2.2 4.8-5.2"/></svg></span>Yes, that’s right</span></label>
+            <label class="chip"><input type="radio" name="appr" value="It needs a change"><span class="chip__face"><span class="chip__dot" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.5l2.2 2.2 4.8-5.2"/></svg></span>It needs a change</span></label>
+          </div>
+        </fieldset>
+        <div class="field" data-note-for="appr" data-note-when="It needs a change" hidden>
+          <label for="appr_note">What should change?</label>
+          <textarea id="appr_note" name="appr_note" rows="2"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="point" data-point="pub" aria-labelledby="t-pub">
+      <div class="point__head">
+        <span class="point__mark" aria-hidden="true"><span class="point__num">10</span><svg class="point__tick" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+        <h3 class="point__title" id="t-pub">When a post goes out<span class="sr-only point__state"></span></h3>
+      </div>
+      <div class="point__body">
+        <ul class="facts">
+          <li>Hany can publish any post himself before its scheduled time.</li>
+          <li>A post with no time set never goes out on its own.</li>
+        </ul>
+        <fieldset class="choice">
+          <legend class="ask">Is this right?</legend>
+          <div class="choices">
+            <label class="chip"><input type="radio" name="pub" value="Yes, that’s right"><span class="chip__face"><span class="chip__dot" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.5l2.2 2.2 4.8-5.2"/></svg></span>Yes, that’s right</span></label>
+            <label class="chip"><input type="radio" name="pub" value="It needs a change"><span class="chip__face"><span class="chip__dot" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.5l2.2 2.2 4.8-5.2"/></svg></span>It needs a change</span></label>
+          </div>
+        </fieldset>
+        <div class="field" data-note-for="pub" data-note-when="It needs a change" hidden>
+          <label for="pub_note">What should change?</label>
+          <textarea id="pub_note" name="pub_note" rows="2"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="point" data-point="budget" aria-labelledby="t-budget">
+      <div class="point__head">
+        <span class="point__mark" aria-hidden="true"><span class="point__num">11</span><svg class="point__tick" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+        <h3 class="point__title" id="t-budget">The ad budget<span class="sr-only point__state"></span></h3>
+      </div>
+      <div class="point__body">
+        <div class="field">
+          <label for="budget">Who should approve the ad budget?</label>
+          <input id="budget" name="budget" type="text" autocapitalize="words" spellcheck="false" autocomplete="off">
+        </div>
+      </div>
+    </section>
+  </section>
+
+</form>
+</main>
+
+<aside class="reply" id="reply" aria-labelledby="reply-title">
+  <div class="reply__intro">
+    <h2 class="reply__title" id="reply-title" tabindex="-1">Send your answers</h2>
+    <p>One tap opens WhatsApp with your answers written out. Pick our group and press send.</p>
+  </div>
+  <div class="progress">
+    <p class="progress__text" id="progress-text">0 of 11 answered</p>
+    <div class="meter" id="meter" role="progressbar" aria-label="Points answered" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0"><span></span></div>
+  </div>
+  <div class="actions">
+    <a class="btn btn--send" id="send" href="https://wa.me/" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg>Send on WhatsApp</a>
+    <button type="button" class="btn btn--ghost" id="copy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy answers</button>
+  </div>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+  <div class="chat">
+    <p class="chat__label" id="chat-label">Your message</p>
+    <div class="chat__window">
+      <div class="bubble is-empty" id="preview" role="region" aria-labelledby="chat-label" tabindex="0"></div>
+    </div>
+  </div>
+  <p class="reply__note">Not sure about something? Leave it blank. We can go over it together in next week’s meeting too.</p>
+</aside>
+</div>
+
+<footer class="wrap">
+  <p class="foot">Prepared by Youssef for the BCon team. Your answers stay on this device until you send them.</p>
+</footer>
+
+<div class="dock" id="dock">
+  <div class="dock__info">
+    <p class="dock__count" id="dock-count">0 of 11 answered</p>
+    <div class="meter" aria-hidden="true"><span id="dock-meter"></span></div>
+  </div>
+  <button type="button" class="btn btn--primary" id="dock-go">Review and send</button>
+</div>
+
+<noscript><p class="wrap">This page needs JavaScript to put your answers into a WhatsApp message. Please turn it on and reload.</p></noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  var KEY = 'lifo-setup-answers-v1';
+  var INVITES = ['Facebook page', 'Instagram', 'Ad account', 'Google Ads', 'HubSpot'];
+  var EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function has(v) { return !!v; }
+
+  var form = $('#form');
+  var people = $('#people');
+  var who = $('#who');
+  var whoErr = $('#who-err');
+  var send = $('#send');
+  var statusEl = $('#status');
+  var preview = $('#preview');
+  var dock = $('#dock');
+  var reply = $('#reply');
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var current = { text: '', done: [], f: {} };
+
+  /* ---------- The points, in the order they are numbered on the page ---------- */
+  function confirmLines(answer, noteWhen, note, noteLabel) {
+    return [answer, answer === noteWhen && note ? noteLabel + ': ' + note : ''];
+  }
+  var POINTS = [
+    { id: 'plan', title: 'Accounts setup', lines: function (f) { return confirmLines(f.plan, 'I have a question', f.plan_note, 'Question'); } },
+    { id: 'mail', title: 'System email', lines: function (f) { return [f.mail_domain, f.mail_addr ? 'Address: ' + f.mail_addr : '']; } },
+    { id: 'sub', title: 'Dashboard subdomain', lines: function (f) { return [f.sub_name ? 'Subdomain: ' + f.sub_name : '', f.sub_ok]; } },
+    { id: 'owner', title: 'Main owner', lines: function (f) { return [f.owner_name ? 'Name: ' + f.owner_name : '', f.owner_email ? 'Email: ' + f.owner_email : '']; } },
+    { id: 'inv', title: 'Invites', lines: function (f) {
+        var sent = f.inv || [];
+        if (!sent.length && !f.inv_note) return [];
+        var rest = INVITES.filter(function (x) { return sent.indexOf(x) === -1; });
+        return [sent.length ? 'Sent: ' + sent.join(', ') : '', rest.length ? 'Not yet: ' + rest.join(', ') : '', f.inv_note ? 'Note: ' + f.inv_note : ''];
+      } },
+    { id: 'users', title: 'Dashboard users', lines: function (f) {
+        return (f.people || []).filter(function (p) { return p.name || p.email; }).map(function (p) {
+          return '- ' + [p.name, p.email].filter(has).join(', ');
+        });
+      } },
+    { id: 'plat', title: 'Launch platforms', lines: function (f) {
+        var a = (f.plat || []).slice();
+        if (f.plat_other) a.push(f.plat_other);
+        return a.length ? [a.join(', ')] : [];
+      } },
+    { id: 'login', title: 'Login', lines: function (f) { return confirmLines(f.login, 'We’d prefer something else', f.login_note, 'Preferred'); } },
+    { id: 'appr', title: 'Post approvals', lines: function (f) { return confirmLines(f.appr, 'It needs a change', f.appr_note, 'Change'); } },
+    { id: 'pub', title: 'Publishing', lines: function (f) { return confirmLines(f.pub, 'It needs a change', f.pub_note, 'Change'); } },
+    { id: 'budget', title: 'Ad budget approver', lines: function (f) { return [f.budget]; } }
+  ];
+  var TOTAL = POINTS.length;
+
+  /* ---------- People rows ---------- */
+  var rowSeq = 0;
+  function addPerson(data, focus) {
+    var i = rowSeq++;
+    var row = document.createElement('div');
+    row.className = 'person';
+    row.innerHTML =
+      '<div class="person__head"><p class="person__label"></p>' +
+      '<button type="button" class="iconbtn" data-remove><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
+      '<div class="pair">' +
+      '<div class="field"><label for="pn' + i + '">Name</label><input id="pn' + i + '" type="text" data-person="name" autocapitalize="words" spellcheck="false" autocomplete="off"></div>' +
+      '<div class="field"><label for="pe' + i + '">Email</label><input id="pe' + i + '" type="email" inputmode="email" data-person="email" data-email autocapitalize="none" spellcheck="false" autocomplete="off" aria-describedby="pe' + i + '-err"><p class="field__error" id="pe' + i + '-err" hidden></p></div>' +
+      '</div>';
+    people.appendChild(row);
+    if (data) {
+      $('[data-person="name"]', row).value = data.name || '';
+      $('[data-person="email"]', row).value = data.email || '';
+    }
+    renumber();
+    if (focus) $('[data-person="name"]', row).focus();
+  }
+  function renumber() {
+    var rows = $$('.person', people);
+    rows.forEach(function (row, idx) {
+      $('.person__label', row).textContent = 'Person ' + (idx + 1);
+      var btn = $('[data-remove]', row);
+      btn.setAttribute('aria-label', 'Remove person ' + (idx + 1));
+      btn.hidden = rows.length === 1;
+    });
+  }
+
+  /* ---------- Read the form ---------- */
+  function tidy(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function collect() {
+    var f = {};
+    $$('input[name], textarea[name]', form).forEach(function (el) {
+      if (el.type === 'radio') { if (el.checked) f[el.name] = el.value; }
+      else if (el.type === 'checkbox') { f[el.name] = f[el.name] || []; if (el.checked) f[el.name].push(el.value); }
+      else f[el.name] = tidy(el.value);
+    });
+    f.people = $$('.person', people).map(function (row) {
+      return { name: tidy($('[data-person="name"]', row).value), email: tidy($('[data-person="email"]', row).value) };
+    });
+    return f;
+  }
+
+  /* ---------- Build the WhatsApp message ---------- */
+  function build(f) {
+    var done = [], missing = [], blocks = [];
+    POINTS.forEach(function (p, i) {
+      var lines = p.lines(f).filter(has);
+      if (lines.length) { done.push(p.id); blocks.push('*' + (i + 1) + '. ' + p.title + '*\n' + lines.join('\n')); }
+      else missing.push(i + 1);
+    });
+    var head = '*LIFO setup: answers from ' + (f.who || '(your name)') + '*';
+    var tail = missing.length ? '_Not answered yet: ' + missing.join(', ') + '_' : '_All ' + TOTAL + ' points answered_';
+    return { text: [head].concat(blocks, [tail]).join('\n\n'), done: done };
+  }
+
+  function renderPreview(m) {
+    preview.textContent = '';
+    if (!m.done.length) {
+      preview.classList.add('is-empty');
+      var p = document.createElement('p');
+      p.textContent = 'Your answers will show up here as you fill them in.';
+      preview.appendChild(p);
+      return;
+    }
+    preview.classList.remove('is-empty');
+    m.text.split('\n').forEach(function (line) {
+      var p = document.createElement('p');
+      var bold = /^\*(.+)\*$/.exec(line), soft = /^_(.+)_$/.exec(line);
+      if (bold) { var b = document.createElement('strong'); b.textContent = bold[1]; p.appendChild(b); }
+      else if (soft) { var e = document.createElement('em'); e.textContent = soft[1]; p.appendChild(e); }
+      else p.textContent = line;
+      preview.appendChild(p);
+    });
+  }
+
+  /* ---------- Keep everything in step ---------- */
+  function update(save) {
+    var f = collect();
+    $$('[data-note-for]', form).forEach(function (w) { w.hidden = f[w.getAttribute('data-note-for')] !== w.getAttribute('data-note-when'); });
+
+    var m = build(f);
+    POINTS.forEach(function (p) {
+      var el = $('[data-point="' + p.id + '"]', form);
+      var on = m.done.indexOf(p.id) !== -1;
+      el.classList.toggle('is-done', on);
+      $('.point__state', el).textContent = on ? ' (answered)' : '';
+    });
+
+    var n = m.done.length;
+    var label = n + ' of ' + TOTAL + ' answered';
+    $('#progress-text').textContent = label;
+    $('#dock-count').textContent = label;
+    $('#meter').setAttribute('aria-valuenow', String(n));
+    $('#meter span').style.transform = 'scaleX(' + (n / TOTAL) + ')';
+    $('#dock-meter').style.transform = 'scaleX(' + (n / TOTAL) + ')';
+
+    renderPreview(m);
+    send.href = 'https://wa.me/?text=' + encodeURIComponent(m.text);
+    current = { text: m.text, done: m.done, f: f };
+
+    if (f.who) clearNameError();
+    if (save !== false) { try { localStorage.setItem(KEY, JSON.stringify(f)); } catch (e) { /* private mode: nothing to save */ } }
+  }
+
+  function restore() {
+    var f = null;
+    try { f = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { f = null; }
+    if (!f) { addPerson(); return; }
+    $$('input[name], textarea[name]', form).forEach(function (el) {
+      var v = f[el.name];
+      if (v == null) return;
+      if (el.type === 'radio') el.checked = v === el.value;
+      else if (el.type === 'checkbox') el.checked = Array.isArray(v) && v.indexOf(el.value) !== -1;
+      else el.value = v;
+    });
+    var rows = Array.isArray(f.people) && f.people.length ? f.people : [null];
+    rows.forEach(function (p) { addPerson(p); });
+  }
+
+  /* ---------- Messages to the person ---------- */
+  function setStatus(msg, isError) {
+    statusEl.textContent = msg;
+    statusEl.classList.toggle('is-error', !!isError);
+  }
+  function showNameError() {
+    whoErr.textContent = 'Add your name first, so we know who answered.';
+    whoErr.hidden = false;
+    who.setAttribute('aria-invalid', 'true');
+    who.focus({ preventScroll: true });
+    who.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+  }
+  function clearNameError() {
+    if (whoErr.hidden) return;
+    whoErr.hidden = true; whoErr.textContent = '';
+    who.removeAttribute('aria-invalid');
+  }
+  function ready() {
+    if (!current.f.who) { setStatus('', false); showNameError(); return false; }
+    if (!current.done.length) { setStatus('Answer at least one point first. Then you can send.', true); return false; }
+    return true;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  /* ---------- Events ---------- */
+  form.addEventListener('input', function () { update(); });
+  form.addEventListener('change', function () { update(); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+
+  form.addEventListener('focusout', function (e) {
+    var el = e.target;
+    if (!el.matches || !el.matches('[data-email]')) return;
+    var v = el.value.trim();
+    var bad = !!v && !EMAIL_OK.test(v);
+    var err = document.getElementById(el.id + '-err');
+    if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    if (err) { err.hidden = !bad; err.textContent = bad ? 'This email looks incomplete. Check the part after the @.' : ''; }
+  });
+
+  $('#add-person').addEventListener('click', function () { addPerson(null, true); update(); });
+  people.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-remove]') : null;
+    if (!btn) return;
+    people.removeChild(btn.closest('.person'));
+    renumber(); update();
+    $('#add-person').focus();
+  });
+
+  var mailTimer = null;
+  $('#copy-mail').addEventListener('click', function () {
+    var label = $('#copy-mail-label');
+    copyText($('#invite-mail').textContent).then(function (ok) {
+      label.textContent = ok ? 'Copied' : 'Press and hold to copy';
+      clearTimeout(mailTimer);
+      mailTimer = setTimeout(function () { label.textContent = 'Copy email'; }, 2400);
+    });
+  });
+
+  send.addEventListener('click', function (e) {
+    if (!ready()) { e.preventDefault(); return; }
+    setStatus('WhatsApp should open with your answers ready. Pick our group and press send. If nothing opened, tap Copy answers and paste the message in the group.', false);
+  });
+  $('#copy').addEventListener('click', function () {
+    if (!ready()) return;
+    copyText(current.text).then(function (ok) {
+      if (ok) setStatus('Copied. Paste it in our WhatsApp group and press send.', false);
+      else setStatus('Copying didn’t work on this phone. Press and hold the message below to copy it.', true);
+    });
+  });
+
+  /* ---------- Dock: shown while the send panel is off screen ---------- */
+  var replyVisible = false, typing = false;
+  function syncDock() {
+    var hide = replyVisible || typing;
+    dock.classList.toggle('is-hidden', hide);
+    if (hide) dock.setAttribute('inert', ''); else dock.removeAttribute('inert');
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      replyVisible = entries[0].isIntersecting;
+      syncDock();
+    }, { rootMargin: '0px 0px -72px 0px' }).observe(reply);
+  }
+  form.addEventListener('focusin', function (e) {
+    typing = !!(e.target.matches && e.target.matches('input[type="text"], input[type="email"], textarea'));
+    syncDock();
+  });
+  form.addEventListener('focusout', function () { typing = false; syncDock(); });
+  $('#dock-go').addEventListener('click', function () {
+    reply.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    $('#reply-title').focus({ preventScroll: true });
+  });
+
+  restore();
+  update(false);
+})();
+</script>
+</body>
+</html>
