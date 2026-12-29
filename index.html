@@ -108,7 +108,7 @@ svg { display: block; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
-.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--space-4); }
+.wrap { width: 100%; max-width: var(--page, 100%); margin: 0 auto; padding: 0 var(--space-4); }
 
 .skip { position: absolute; left: var(--space-4); top: var(--space-4); z-index: 20; padding: var(--space-3) var(--space-4); background: var(--text); color: var(--surface-1); border-radius: var(--radius-md); font-weight: 600; transform: translateY(-200%); }
 .skip:focus { transform: none; }
@@ -293,19 +293,20 @@ input[aria-invalid="true"] { border-color: var(--danger); box-shadow: inset 0 0 
 
 /* ---------- Wider screens ---------- */
 @media (min-width: 600px) {
+  :root { --page: calc(var(--col) + var(--space-16)); }
   .wrap { padding: 0 var(--space-8); }
   .hero { padding-top: var(--space-8); }
   .namecard { padding: var(--space-6); }
   .pair { grid-template-columns: 1fr 1fr; }
   .reply { padding: var(--space-6); }
   .actions { grid-template-columns: 1fr 1fr; }
-  .layout { max-width: calc(var(--col) + var(--space-16)); }
 }
 @media (min-width: 1024px) {
+  :root { --page: var(--wrap); }
   body { padding-bottom: var(--space-20); }
   .hero { padding-bottom: var(--space-24); }
   .hero h1 { margin-top: var(--space-16); }
-  .layout { max-width: var(--wrap); grid-template-columns: minmax(0, var(--col)) minmax(0, var(--side)); justify-content: space-between; align-items: start; }
+  .layout { grid-template-columns: minmax(0, var(--col)) minmax(0, var(--side)); justify-content: space-between; align-items: start; }
   .reply { position: sticky; top: var(--space-6); margin-top: var(--space-10); max-height: calc(100vh - var(--space-12)); overflow-y: auto; overscroll-behavior: contain; }
   .actions { grid-template-columns: 1fr; }
   .dock { display: none; }
@@ -627,7 +628,7 @@ input[aria-invalid="true"] { border-color: var(--danger); box-shadow: inset 0 0 
 
 <div class="dock" id="dock">
   <div class="dock__info">
-    <p class="dock__count" id="dock-count">0 of 11 answered</p>
+    <p class="dock__count" id="dock-count">0 of 11 done</p>
     <div class="meter" aria-hidden="true"><span id="dock-meter"></span></div>
   </div>
   <button type="button" class="btn btn--primary" id="dock-go">Review and send</button>
@@ -786,7 +787,7 @@ input[aria-invalid="true"] { border-color: var(--danger); box-shadow: inset 0 0 
     var n = m.done.length;
     var label = n + ' of ' + TOTAL + ' answered';
     $('#progress-text').textContent = label;
-    $('#dock-count').textContent = label;
+    $('#dock-count').textContent = n + ' of ' + TOTAL + ' done';
     $('#meter').setAttribute('aria-valuenow', String(n));
     $('#meter span').style.transform = 'scaleX(' + (n / TOTAL) + ')';
     $('#dock-meter').style.transform = 'scaleX(' + (n / TOTAL) + ')';
